@@ -2,270 +2,505 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Niyhor | Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niyhor | Portfolio</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #0b1020;
-            color: white;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #080d1a;
+    color: white;
+    overflow-x: hidden;
+}
 
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 25px 8%;
-            background: #111a2e;
-        }
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(8,13,26,0.9);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+}
 
-        .logo {
-            font-size: 25px;
-            font-weight: bold;
-            color: #66e3c4;
-        }
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #65e6d1;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 25px;
-        }
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: .3s;
+}
 
-        nav a:hover {
-            color: #66e3c4;
-        }
+nav a:hover {
+    color: #65e6d1;
+}
 
-        .home {
-            min-height: 85vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 8%;
-        }
+.home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 120px 8% 60px;
+    gap: 40px;
+}
 
-        .home h1 {
-            font-size: 65px;
-            margin: 15px 0;
-        }
+.home-content {
+    max-width: 600px;
+}
 
-        .home h1 span {
-            color: #7c9cff;
-        }
+.home-content h4 {
+    color: #65e6d1;
+    letter-spacing: 4px;
+}
 
-        .home p {
-            color: #aab5cc;
-            font-size: 18px;
-            max-width: 550px;
-            line-height: 1.7;
-        }
+.home-content h1 {
+    font-size: clamp(45px, 7vw, 75px);
+    margin: 20px 0;
+}
 
-        .btn {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 13px 25px;
-            background: #7c9cff;
-            color: #0b1020;
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: bold;
-        }
+.home-content h1 span {
+    background: linear-gradient(90deg,#65e6d1,#719cff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
 
-        section {
-            padding: 80px 8%;
-        }
+.home-content h2 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
 
-        h2 {
-            font-size: 35px;
-            margin-bottom: 20px;
-            color: #66e3c4;
-        }
+.home-content h2 span {
+    color: #65e6d1;
+}
 
-        .about p {
-            color: #aab5cc;
-            line-height: 1.8;
-        }
+.home-content p {
+    color: #aab5cc;
+    line-height: 1.8;
+}
 
-        .projects {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
+.buttons {
+    margin-top: 30px;
+}
 
-        .card {
-            background: #151f35;
-            padding: 30px;
-            border-radius: 15px;
-            transition: 0.3s;
-        }
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: linear-gradient(90deg,#65e6d1,#719cff);
+    color: #080d1a;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 10px;
+    transition: .3s;
+}
 
-        .card:hover {
-            transform: translateY(-8px);
-            background: #202d49;
-        }
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #65e6d1;
+}
 
-        .card h3 {
-            margin-bottom: 15px;
-            color: #7c9cff;
-        }
+.profile {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    border: 5px solid #65e6d1;
+    box-shadow: 0 0 40px #65e6d1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 90px;
+    background: #151f35;
+    flex-shrink: 0;
+    animation: float 3s ease-in-out infinite;
+}
 
-        .card p {
-            color: #aab5cc;
-            line-height: 1.6;
-        }
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
 
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+section {
+    padding: 100px 8%;
+}
 
-        .skill {
-            background: #151f35;
-            padding: 15px 25px;
-            border-radius: 10px;
-        }
+.title {
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 45px;
+}
 
-        .contact {
-            text-align: center;
-        }
+.title span {
+    color: #65e6d1;
+}
 
-        .contact p {
-            color: #aab5cc;
-            margin: 15px;
-        }
+.about {
+    background: #10182b;
+    text-align: center;
+}
 
-        footer {
-            text-align: center;
-            padding: 25px;
-            background: #111a2e;
-            color: #aab5cc;
-        }
+.about p {
+    max-width: 750px;
+    margin: auto;
+    color: #aab5cc;
+    line-height: 2;
+}
 
-        @media (max-width: 700px) {
-            header {
-                flex-direction: column;
-                gap: 20px;
-            }
+.projects {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
 
-            nav a {
-                margin: 8px;
-                font-size: 14px;
-            }
+.card {
+    background: #151f35;
+    padding: 35px;
+    border: 1px solid #263653;
+    border-radius: 18px;
+    transition: .4s;
+}
 
-            .home h1 {
-                font-size: 45px;
-            }
+.card:hover {
+    transform: translateY(-12px);
+    border-color: #65e6d1;
+    box-shadow: 0 0 25px #65e6d133;
+}
 
-            .projects {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+.card h3 {
+    color: #65e6d1;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #aab5cc;
+    line-height: 1.7;
+}
+
+.skills {
+    max-width: 700px;
+    margin: auto;
+}
+
+.skill {
+    margin-bottom: 25px;
+}
+
+.skill p {
+    margin-bottom: 10px;
+}
+
+.bar {
+    height: 10px;
+    background: #263653;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,#65e6d1,#719cff);
+    border-radius: 20px;
+    animation: grow 2s forwards;
+}
+
+.html { --width: 90%; }
+.css { --width: 80%; }
+.js { --width: 65%; }
+.problem { --width: 85%; }
+
+@keyframes grow {
+    to { width: var(--width); }
+}
+
+.contact {
+    text-align: center;
+    background: #10182b;
+}
+
+.contact p {
+    color: #aab5cc;
+    margin-bottom: 25px;
+}
+
+.socials {
+    margin-top: 25px;
+}
+
+.socials a {
+    display: inline-block;
+    color: #65e6d1;
+    border: 1px solid #65e6d1;
+    padding: 10px 17px;
+    border-radius: 25px;
+    text-decoration: none;
+    margin: 5px;
+    transition: .3s;
+}
+
+.socials a:hover {
+    background: #65e6d1;
+    color: #080d1a;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #aab5cc;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: .8s;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width:800px) {
+    .home {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 140px;
+    }
+
+    .profile {
+        width: 200px;
+        height: 200px;
+        font-size: 65px;
+    }
+
+    .projects {
+        grid-template-columns: 1fr;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 13px;
+    }
+}
+
+@media(max-width:480px) {
+    header {
+        padding: 15px 4%;
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- Navigation -->
-    <header>
-        <div class="logo">NIYHOR.</div>
+<header>
+    <div class="logo">NIYHOR.</div>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#projects">Projects</a>
-            <a href="#skills">Skills</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
 
-    <!-- Home -->
-    <section class="home" id="home">
-        <p>WELCOME TO MY PORTFOLIO</p>
+<!-- HOME -->
+<section class="home" id="home">
 
-        <h1>Hello, I'm <span>Niyhor</span></h1>
+    <div class="home-content reveal">
+        <h4>WELCOME TO MY PORTFOLIO</h4>
 
-        <p>
-            I'm a student and aspiring developer.
-            I love learning technology, creating websites
-            and solving problems.
-        </p>
+        <h1>Hi, I'm <span>Niyhor</span></h1>
 
-        <a href="#projects" class="btn">Explore My Work</a>
-    </section>
-
-    <!-- About -->
-    <section class="about" id="about">
-        <h2>About Me</h2>
+        <h2>I'm a <span id="typing"></span></h2>
 
         <p>
-            Hello! My name is Niyhor.
-            I am passionate about technology and programming.
-            I enjoy learning new skills, building creative projects
-            and improving myself every day.
+            Welcome to my personal portfolio!
+            I'm passionate about technology, programming,
+            creativity and learning new things.
+            Let's build something amazing together.
         </p>
-    </section>
 
-    <!-- Projects -->
-    <section id="projects">
-        <h2>My Projects</h2>
-
-        <div class="projects">
-
-            <div class="card">
-                <h3>Project 01</h3>
-                <p>My first personal website using HTML and CSS.</p>
-            </div>
-
-            <div class="card">
-                <h3>Project 02</h3>
-                <p>A creative design project to practice my skills.</p>
-            </div>
-
-            <div class="card">
-                <h3>Project 03</h3>
-                <p>A programming project to improve logical thinking.</p>
-            </div>
-
+        <div class="buttons">
+            <a href="#projects" class="btn">Explore Projects</a>
+            <a href="#contact" class="btn">Contact Me</a>
         </div>
-    </section>
+    </div>
 
-    <!-- Skills -->
-    <section id="skills">
-        <h2>My Skills</h2>
+    <div class="profile">👨‍💻</div>
 
-        <div class="skills">
-            <div class="skill">HTML</div>
-            <div class="skill">CSS</div>
-            <div class="skill">JavaScript</div>
-            <div class="skill">Problem Solving</div>
-            <div class="skill">Creative Thinking</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about reveal" id="about">
+
+    <h2 class="title">About <span>Me</span></h2>
+
+    <p>
+        Hello! My name is Niyhor.
+        I'm a student who loves technology and programming.
+        I enjoy creating websites, learning coding,
+        solving problems and exploring new ideas.
+        My goal is to become a better developer every day.
+    </p>
+
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="reveal">
+
+    <h2 class="title">My <span>Projects</span></h2>
+
+    <div class="projects">
+
+        <div class="card">
+            <h3>01. Personal Website</h3>
+            <p>A responsive website created using HTML and CSS.</p>
         </div>
-    </section>
 
-    <!-- Contact -->
-    <section class="contact" id="contact">
-        <h2>Contact Me</h2>
+        <div class="card">
+            <h3>02. Creative Design</h3>
+            <p>A modern design project with beautiful colors and layouts.</p>
+        </div>
 
-        <p>Let's connect and create something amazing!</p>
+        <div class="card">
+            <h3>03. Programming</h3>
+            <p>Small coding experiments to improve my programming skills.</p>
+        </div>
 
-        <a href="mailto:your.email@example.com" class="btn">
-            Send Me an Email
-        </a>
-    </section>
+    </div>
 
-    <!-- Footer -->
-    <footer>
-        <p>© 2026 Niyhor. All Rights Reserved.</p>
-    </footer>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="reveal">
+
+    <h2 class="title">My <span>Skills</span></h2>
+
+    <div class="skills">
+
+        <div class="skill">
+            <p>HTML</p>
+            <div class="bar">
+                <div class="progress html"></div>
+            </div>
+        </div>
+
+        <div class="skill">
+            <p>CSS</p>
+            <div class="bar">
+                <div class="progress css"></div>
+            </div>
+        </div>
+
+        <div class="skill">
+            <p>JavaScript</p>
+            <div class="bar">
+                <div class="progress js"></div>
+            </div>
+        </div>
+
+        <div class="skill">
+            <p>Problem Solving</p>
+            <div class="bar">
+                <div class="progress problem"></div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="contact reveal" id="contact">
+
+    <h2 class="title">Contact <span>Me</span></h2>
+
+    <p>Thank you for visiting my portfolio!</p>
+
+    <a href="mailto:your.email@example.com" class="btn">
+        Send Me an Email
+    </a>
+
+    <div class="socials">
+        <a href="https://github.com/" target="_blank">GitHub</a>
+        <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+        <a href="https://www.instagram.com/" target="_blank">Instagram</a>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Niyhor | Designed with ❤️</p>
+</footer>
+
+<script>
+
+// Typing Animation
+const words = ["Student", "Developer", "Programmer", "Creative Thinker"];
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+    const element = document.getElementById("typing");
+    const word = words[wordIndex];
+
+    if (deleting) {
+        charIndex--;
+    } else {
+        charIndex++;
+    }
+
+    element.textContent = word.substring(0, charIndex);
+
+    let speed = deleting ? 60 : 110;
+
+    if (!deleting && charIndex === word.length) {
+        deleting = true;
+        speed = 1200;
+    } else if (deleting && charIndex === 0) {
+        deleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+    }
+
+    setTimeout(typeEffect, speed);
+}
+
+typeEffect();
+
+// Scroll Reveal Animation
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+</script>
 
 </body>
 </html>
